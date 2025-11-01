@@ -1,0 +1,8 @@
+:root {
+  --max-width: 1100px;
+}
+body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+#menuGrid .card { min-height: 160px; }
+:focus { outline: 3px solid Highlight; outline-offset: 2px; }
+.cart-item { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid #eee; }
+.cart-item button { min-width:36px; }

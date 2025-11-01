@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Coffee Order Assistant</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <meta name="description" content="Responsive smart coffee ordering assistant — menu, cart, split bills, tip, and a simple login flow.">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="#">SmartCoffee</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="navMain" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#order">Order</a></li>
+          <li class="nav-item"><a class="nav-link" href="#checkout">Checkout</a></li>
+          <li class="nav-item"><button id="loginBtn" class="btn btn-outline-primary ms-2">Login</button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="bg-secondary text-white py-5">
+    <div class="container">
+      <h1 class="display-6">Order smart, sip happy</h1>
+      <p class="lead">Responsive, accessible, and fast — demo site for Web Design final project.</p>
+    </div>
+  </header>
+
+  <main class="container my-5" id="mainContent">
+    <section id="menu" class="mb-5" aria-labelledby="menu-heading">
+      <h2 id="menu-heading">Menu</h2>
+      <div id="menuGrid" class="row g-3" aria-live="polite"></div>
+    </section>
+    <section id="order" class="mb-5" aria-labelledby="order-heading">
+      <h2 id="order-heading">Your Order</h2>
+      <div class="card">
+        <div class="card-body">
+          <div id="cartList" tabindex="0"><p class="text-muted" id="emptyCartMsg">Your cart is empty.</p></div>
+          <div class="mt-3 d-flex justify-content-between align-items-center">
+            <div><label for="tipInput" class="form-label mb-0">Tip %</label><input id="tipInput" class="form-control" type="number" min="0" max="100" value="10" style="width:100px;"></div>
+            <div><label for="splitInput" class="form-label mb-0">Split between</label><input id="splitInput" class="form-control" type="number" min="1" value="1" style="width:100px;"></div>
+            <div class="text-end">
+              <p class="mb-0">Total: <strong id="totalDisplay">0.00</strong> USD</p>
+              <p class="mb-0">Per person: <strong id="perPersonDisplay">0.00</strong> USD</p>
+            </div>
+          </div>
+          <div class="mt-3"><a href="#checkout" class="btn btn-success" id="checkoutBtn" role="button">Proceed to Checkout</a></div>
+        </div>
+      </div>
+    </section>
+    <section id="checkout" class="mt-5" aria-labelledby="checkout-heading">
+      <h2 id="checkout-heading">Checkout</h2>
+      <form id="checkoutForm" novalidate>
+        <div class="mb-3">
+          <label for="name" class="form-label">Full name</label>
+          <input id="name" class="form-control" required aria-required="true">
+          <div class="invalid-feedback">Please enter your name.</div>
+        </div>
+        <div class="mb-3">
+          <label for="phone" class="form-label">Phone</label>
+          <input id="phone" class="form-control" required pattern="^\+?\d{7,15}$" aria-describedby="phoneHelp">
+          <div id="phoneHelp" class="form-text">Include country code if needed. Example: +1234567890</div>
+          <div class="invalid-feedback">Enter a valid phone number.</div>
+        </div>
+        <div class="mb-3">
+          <label for="address" class="form-label">Delivery address</label>
+          <textarea id="address" class="form-control" rows="2"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Place Order</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="bg-light py-4 mt-5">
+    <div class="container text-center">
+      <small>&copy; <span id="year"></span> SmartCoffee — Demo project</small>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true" aria-labelledby="loginModalLabel">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="loginForm" class="p-3" novalidate>
+          <div class="modal-header">
+            <h5 class="modal-title" id="loginModalLabel">Sign in</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3"><label for="username" class="form-label">Username</label><input id="username" class="form-control" required><div class="invalid-feedback">Enter a username.</div></div>
+            <div class="mb-3"><label for="password" class="form-label">Password</label><input id="password" class="form-control" type="password" required minlength="4"><div class="invalid-feedback">Password must be at least 4 characters.</div></div>
+            <div class="form-text">Demo login — any username and password with length ≥4 works.</div>
+          </div>
+          <div class="modal-footer"><button type="submit" class="btn btn-primary">Sign in</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
